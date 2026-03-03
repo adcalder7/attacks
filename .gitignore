@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Environment files — contain API keys, never commit these
+.env
+.env.*
+!.env.example
+
+# dotenvx encrypted keys
+.env.keys

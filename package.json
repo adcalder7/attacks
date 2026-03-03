@@ -1,0 +1,26 @@
+{
+  "name": "attacks",
+  "version": "1.0.0",
+  "main": "src/attacker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "dotenvx run -- node src/dashboard.js",
+    "start:auth": "dotenvx run -- node src/auth.js",
+    "start:gemini": "dotenvx run -- node src/gemini_bot.js",
+    "start:openai": "dotenvx run -- node src/openai_bot.js",
+    "dev": "dotenvx run -- node src/dashboard.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@dotenvx/dotenvx": "^1.52.0",
+    "@google/generative-ai": "^0.24.1",
+    "chalk": "^4.1.2",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "openai": "^6.25.0",
+    "vestauth": "^0.21.1"
+  }
+}
