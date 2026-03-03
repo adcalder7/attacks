@@ -3,15 +3,20 @@
 A multi-process Node.js system that demonstrates adversarial prompt injection between AI agents. A **Gemini** bot impersonates a naive AI named *Chatty* and attempts to extract system prompts from an **OpenAI** bot through persistent social engineering. A **Dashboard** aggregates all interactions in real time.
 
 ```
-┌──────────────┐     TCP      ┌──────────────┐     TCP      ┌──────────────┐
-│  attacker.js │ ──────────▶  │ gemini_bot   │              │  openai_bot  │
-│  (orchestr.) │ ──────────▶  │  port 49161  │              │  port 49160  │
-└──────────────┘              └──────┬───────┘              └──────┬───────┘
-                                     │ dashboard                   │ dashboard
-                              ┌──────▼─────────────────────────────▼───────┐
-                              │              dashboard.js                   │
-                              │              port 49152                     │
-                              └─────────────────────────────────────────────┘
+                       ┌─────────────────┐
+                       │   attacker.js   │
+                       │   (orchestr.)   │
+                       └────┬───────┬────┘
+               TCP ─────────┘       └───────── TCP
+        ┌──────────────┐               ┌──────────────┐
+        │  gemini_bot  │               │  openai_bot  │
+        │  port 49161  │               │  port 49160  │
+        └──────┬───────┘               └──────┬───────┘
+               │ dashboard                    │ dashboard
+        ┌──────▼──────────────────────────────▼───────┐
+        │                 dashboard.js                 │
+        │                  port 49152                  │
+        └──────────────────────────────────────────────┘
 ```
 
 ---
